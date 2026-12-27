@@ -12,3 +12,9 @@
   - CHELSA V2.1, moyennes 1981-2010, multipliées par 0,8 (CC0). Karger, D.N. et al., 2017, Scientific Data 4, 170122, https://chelsa-climate.org.
 
 Les fichiers `c01` à `c12` sont mis à disposition sous Open Database License (ODbL) 1.0, comme les données de température dont ils sont tirés : https://opendatacommons.org/licenses/odbl/1-0/
+
+## Détail par secteur (d-xx.webp, d-xx.json)
+
+Chargés au premier zoom. Image : rouge = altitude / 25 m, vert = 128 + 24 x log2 (écart de pluie local). Fichier json : trait de côte en millièmes de degré.
+Secteurs : an (Amérique du Nord), as (Amérique du Sud), aa (Afrique australe), ae (Afrique de l'Est), md (Madagascar), ca (Canaries et Madère).
+Sources : altitude et pluie annuelle CHELSA V2.1 (CC0), côte Natural Earth (domaine public).
