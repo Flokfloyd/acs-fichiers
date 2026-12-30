@@ -4,4 +4,4 @@
 
 - `etendues.json` : pays et régions traversés, par demi-degré de latitude, calculés depuis Natural Earth (domaine public).
 
-- `aires/` : aires de répartition possibles, fichiers chiffrés lus par le site. Observations : iNaturalist.
+- `aires/` : aires de répartition possibles, fichiers chiffrés lus par le site. Observations : iNaturalist et GBIF.
