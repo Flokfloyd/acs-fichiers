@@ -1,0 +1,29 @@
+# Fiches de Xéro : chaque nuit, demande au site le paquet des fiches et le range dans 10-xero s'il a changé.
+# Le paquet arrive déjà chiffré. Aucun secret ici : la clé ci-dessous est la clé publique « anon », déjà visible dans le site.
+name: Fiches de Xéro
+on:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fiches-xero
+jobs:
+  fiches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Demander le paquet
+        id: paquet
+        env:
+          URL: https://ofpouorpbhnnxwuihyyu.supabase.co
+          ANON: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mcG91b3JwYmhubnh3dWloeXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxOTIzMzYsImV4cCI6MjExMDc2ODMzNn0.Mo5s56R7lIQZT-kPa6I6hAYey87GlGmw_6t2EXPFevc
+        run: bash 10-xero/mettre-a-jour.sh
+      - name: Publier
+        if: steps.paquet.outputs.nouveau == 'oui'
+        run: |
+          git config user.name "A.C.S."; git config user.email "actions@users.noreply.github.com"
+          git add 10-xero/fiches.dat 10-xero/fiches.json
+          git commit -m "Fiches de Xéro : mise à jour de la nuit"
+          git push
